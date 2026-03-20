@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>شاورما القمر | Shawarma Al Kamar – Casablanca 🌯🔥</title>
+<meta name="description" content="شاورما القمر – أفضل شاورما في الدار البيضاء. توصيل سريع عبر Glovo وواتساب. Le meilleur shawarma de Casablanca."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Barlow:wght@300;400;500;600&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --black:    #0a0a0a;
+  --charcoal: #111111;
+  --dark:     #1a1a1a;
+  --card:     #1e1e1e;
+  --border:   #2a2a2a;
+
+  --fire:     #ff6b00;
+  --amber:    #ffa500;
+  --yellow:   #ffd700;
+  --hot:      #ff3d00;
+
+  --white:    #ffffff;
+  --off:      #f0f0f0;
+  --muted:    #888888;
+  --subtle:   #555555;
+
+  --green:    #25d366;
+  --glovo:    #ff6b00;
+
+  --font-disp: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-ar:   'Cairo', sans-serif;
+
+  --r: 12px;
+  --r-sm: 6px;
+  --trans: all 0.22s cubic-bezier(0.25,0,0.1,1);
+  --trans-snap: all 0.15s ease;
+}
+
+/* ═══════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-ar);
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:1.5;
+}
+[lang="fr"] body,[lang="en"] body{font-family:var(--font-body)}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:90px 0}
+
+/* Noise texture overlay */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:150px;
+}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════ */
+.display{
+  font-family:var(--font-disp);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:0.92;
+  letter-spacing:-0.01em;
+}
+[lang="ar"] .display{font-family:var(--font-ar);font-weight:900;line-height:1}
+.section-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:0.7rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--fire);margin-bottom:14px;
+}
+.section-label::before{content:'//';opacity:0.5}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 32px;border-radius:var(--r-sm);
+  font-size:0.88rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  border:none;transition:var(--trans);white-space:nowrap;
+}
+.btn-fire{
+  background:linear-gradient(135deg,var(--fire),var(--hot));
+  color:white;box-shadow:0 0 30px rgba(255,107,0,0.4);
+}
+.btn-fire:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 50px rgba(255,107,0,0.65)}
+.btn-wa{background:var(--green);color:white;box-shadow:0 0 30px rgba(37,211,102,0.3)}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(37,211,102,0.5)}
+.btn-glovo{background:#ff6b00;color:white;box-shadow:0 0 30px rgba(255,107,0,0.3)}
+.btn-glovo:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(255,107,0,0.5)}
+.btn-outline{
+  background:transparent;border:2px solid var(--fire);color:var(--fire);
+}
+.btn-outline:hover{background:var(--fire);color:white}
+.btn-dark{
+  background:var(--card);border:1px solid var(--border);color:var(--white);
+}
+.btn-dark:hover{border-color:var(--fire);color:var(--fire)}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(10,10,10,0.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;gap:16px;
+}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.logo-moon{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--fire),var(--yellow));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  box-shadow:0 0 20px rgba(255,107,0,0.5);
+}
+.logo-text{}
+.logo-ar{font-family:var(--font-ar);font-size:1rem;font-weight:900;color:var(--white);line-height:1}
+.logo-sub{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--fire)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{
+  font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);transition:color 0.2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;
+  background:var(--fire);transform:scaleX(0);transition:transform 0.2s;transform-origin:left;
+}
+[dir="rtl"] .nav-links a::after{transform-origin:right}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-toggle{display:flex;gap:3px}
+.ltb{
+  padding:5px 9px;border-radius:5px;
+  font-size:0.68rem;font-weight:700;letter-spacing:0.06em;
+  background:transparent;border:1px solid var(--border);color:var(--muted);
+  transition:var(--trans);
+}
+.ltb.active,.ltb:hover{background:var(--fire);color:var(--white);border-color:var(--fire)}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;padding:6px;
+}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);transition:var(--trans)}
+.mobile-menu{
+  display:none;flex-direction:column;
+  background:var(--charcoal);border-top:1px solid var(--border);
+  padding:16px 24px 24px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  padding:13px 0;font-size:0.9rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--border);transition:color 0.2s;
+}
+.mobile-menu a:hover{color:var(--fire)}
+.mobile-lang{display:flex;gap:8px;padding-top:16px}
+
+/* ═══════════════════════════════════════════
+   PROMO BANNER
+═══════════════════════════════════════════ */
+.promo-banner{
+  background:linear-gradient(90deg,var(--hot),var(--fire),var(--amber),var(--fire),var(--hot));
+  background-size:300% 100%;
+  animation:fireShift 4s linear infinite;
+  color:white;text-align:center;
+  padding:10px 40px;
+  font-weight:700;font-size:0.82rem;letter-spacing:0.15em;text-transform:uppercase;
+  position:relative;z-index:999;margin-top:68px;
+}
+@keyframes fireShift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.promo-banner .pb-close{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:white;font-size:1rem;line-height:1;
+}
+[dir="rtl"] .promo-banner .pb-close{right:auto;left:16px}
+
+/* ═══════════════════════════════════════════
+   COUNTDOWN
+═══════════════════════════════════════════ */
+.countdown-bar{
+  background:var(--charcoal);border-bottom:1px solid var(--border);
+  padding:10px 0;display:flex;align-items:center;justify-content:center;gap:20px;
+  flex-wrap:wrap;
+}
+.cd-label{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.cd-timer{display:flex;gap:8px;align-items:center}
+.cd-block{
+  background:var(--card);border:1px solid var(--border);border-radius:6px;
+  padding:6px 12px;text-align:center;min-width:52px;
+}
+.cd-num{font-family:var(--font-disp);font-size:1.4rem;font-weight:900;color:var(--fire);line-height:1;display:block}
+.cd-unit{font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--subtle);display:block}
+.cd-sep{color:var(--fire);font-size:1.2rem;font-weight:900;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero{
+  min-height:100vh;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  background:var(--black);
+  padding:0;
+}
+.hero-bg-glow{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 70% at 70% 50%, rgba(255,107,0,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 20% 70%, rgba(255,61,0,0.08) 0%, transparent 60%);
+}
+/* Diagonal slash bg */
+.hero-slash{
+  position:absolute;right:0;top:0;bottom:0;width:50%;z-index:0;
+  background:var(--charcoal);
+  clip-path:polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+}
+[dir="rtl"] .hero-slash{right:auto;left:0;clip-path:polygon(0 0, 88% 0, 100% 100%, 0 100%)}
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:100vh;align-items:center;
+  gap:0;
+}
+.hero-left{padding:120px 0 80px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,107,0,0.12);border:1px solid rgba(255,107,0,0.3);
+  border-radius:4px;padding:6px 14px;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--fire);margin-bottom:24px;
+}
+.hero-title{
+  font-family:var(--font-disp);font-weight:900;text-transform:uppercase;
+  font-size:clamp(4rem,7vw,7.5rem);line-height:0.9;
+  margin-bottom:8px;
+}
+[lang="ar"] .hero-title{font-family:var(--font-ar);font-weight:900;font-size:clamp(2.8rem,5vw,5.5rem);line-height:1}
+.hero-title .fire-text{
+  -webkit-text-stroke:2px var(--fire);color:transparent;
+  display:block;
+}
+.hero-title .solid-text{color:var(--white);display:block}
+.hero-tagline{
+  font-family:var(--font-disp);font-style:italic;font-size:clamp(1.2rem,2.5vw,1.8rem);
+  color:var(--amber);margin-bottom:24px;font-weight:700;
+}
+[lang="ar"] .hero-tagline{font-family:var(--font-ar);font-style:normal}
+.hero-desc{font-size:1rem;color:var(--muted);line-height:1.7;max-width:440px;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap}
+.h-stat-num{
+  font-family:var(--font-disp);font-size:2.2rem;font-weight:900;
+  color:var(--fire);display:block;line-height:1;
+}
+.h-stat-label{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--subtle);margin-top:3px}
+.hero-right{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  height:100%;min-height:100vh;
+}
+.hero-food-wrap{
+  position:relative;z-index:2;
+  animation:heroSpin 8s ease-in-out infinite;
+}
+@keyframes heroSpin{
+  0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}
+  50%{transform:translateY(-20px) rotate(2deg) scale(1.04)}
+}
+.hero-food-emoji{font-size:min(18vw,200px);filter:drop-shadow(0 0 60px rgba(255,107,0,0.5)) drop-shadow(0 30px 60px rgba(0,0,0,0.8))}
+.hero-badge{
+  position:absolute;
+  background:var(--charcoal);border:1px solid var(--border);
+  border-radius:10px;padding:12px 18px;
+  font-size:0.8rem;font-weight:600;color:var(--white);
+  box-shadow:0 8px 32px rgba(0,0,0,0.5);
+  backdrop-filter:blur(8px);white-space:nowrap;
+}
+.hb1{top:20%;right:5%;animation:badgeFloat1 4s ease-in-out infinite}
+.hb2{bottom:30%;left:5%;animation:badgeFloat2 5s 1s ease-in-out infinite}
+.hb3{top:55%;right:-2%;animation:badgeFloat1 4.5s 0.5s ease-in-out infinite}
+[dir="rtl"] .hb1{right:auto;left:5%}
+[dir="rtl"] .hb2{left:auto;right:5%}
+[dir="rtl"] .hb3{right:auto;left:-2%}
+.hb-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-inline-end:6px}
+.hb-dot.fire{background:var(--fire);box-shadow:0 0 8px var(--fire)}
+.hb-dot.green{background:var(--green);box-shadow:0 0 8px var(--green)}
+.hb-dot.yellow{background:var(--yellow);box-shadow:0 0 8px var(--yellow)}
+@keyframes badgeFloat1{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes badgeFloat2{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+.hero-fire-lines{
+  position:absolute;bottom:0;left:0;right:0;z-index:1;
+  height:6px;background:linear-gradient(90deg,transparent,var(--hot),var(--fire),var(--amber),var(--fire),var(--hot),transparent);
+}
+
+/* ═══════════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════════ */
+.marquee{background:var(--fire);overflow:hidden;padding:14px 0}
+.marquee-track{display:inline-flex;animation:marqueeLeft 20s linear infinite;white-space:nowrap}
+[dir="rtl"] .marquee-track{animation:marqueeRight 20s linear infinite}
+.marquee-track span{
+  font-family:var(--font-disp);font-size:1.05rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.08em;color:var(--black);
+  padding:0 24px;
+}
+.marquee-track .star{padding:0 8px;opacity:0.5}
+@keyframes marqueeLeft{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes marqueeRight{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+
+/* ═══════════════════════════════════════════
+   WHY US
+═══════════════════════════════════════════ */
+#why{background:var(--charcoal);padding:70px 0}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px 22px;
+  text-align:center;transition:var(--trans);position:relative;overflow:hidden;
+}
+.why-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--fire),var(--yellow));
+  transform:scaleX(0);transition:transform 0.3s;
+}
+.why-card:hover{transform:translateY(-6px);border-color:var(--fire);box-shadow:0 0 30px rgba(255,107,0,0.15)}
+.why-card:hover::before{transform:scaleX(1)}
+.why-icon{font-size:2.8rem;margin-bottom:14px;display:block}
+.why-card h3{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:6px}
+.why-card p{font-size:0.85rem;color:var(--muted);line-height:1.55}
+
+/* ═══════════════════════════════════════════
+   MENU
+═══════════════════════════════════════════ */
+#menu{background:var(--black)}
+.menu-head{text-align:center;margin-bottom:48px}
+.menu-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+.mt{
+  padding:10px 22px;border-radius:var(--r-sm);
+  font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  border:1px solid var(--border);background:var(--card);color:var(--muted);
+  transition:var(--trans);
+}
+.mt.active,.mt:hover{background:var(--fire);border-color:var(--fire);color:var(--white);box-shadow:0 0 20px rgba(255,107,0,0.3)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.mc{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;transition:var(--trans);display:none;
+  flex-direction:column;
+}
+.mc.visible{display:flex}
+.mc:hover{transform:translateY(-5px);border-color:var(--fire);box-shadow:0 0 30px rgba(255,107,0,0.15)}
+.mc-visual{
+  aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;
+  font-size:4.5rem;position:relative;overflow:hidden;transition:transform 0.4s ease;
+}
+.mc:hover .mc-visual{transform:scale(1.06)}
+.mc-visual::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.7),transparent 50%);
+}
+.mc-body{padding:18px;flex:1;display:flex;flex-direction:column}
+.mc-cat{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--fire);margin-bottom:5px;font-weight:700}
+.mc-name{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:4px}
+.mc-sub{font-size:0.78rem;color:var(--amber);font-style:italic;margin-bottom:6px}
+.mc-desc{font-size:0.84rem;color:var(--muted);line-height:1.5;flex:1;margin-bottom:14px}
+.mc-foot{display:flex;align-items:center;justify-content:space-between}
+.mc-price{
+  font-family:var(--font-disp);font-size:1.35rem;font-weight:900;color:var(--fire);
+}
+.mc-price small{font-size:0.75rem;color:var(--muted);font-family:var(--font-body);font-weight:400}
+.mc-tag{font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+.tag-hot{background:rgba(255,107,0,0.15);color:var(--fire);border:1px solid rgba(255,107,0,0.3)}
+.tag-new{background:rgba(255,215,0,0.12);color:var(--yellow);border:1px solid rgba(255,215,0,0.25)}
+.tag-big{background:rgba(37,211,102,0.12);color:var(--green);border:1px solid rgba(37,211,102,0.25)}
+
+/* ═══════════════════════════════════════════
+   COMBO SECTION
+═══════════════════════════════════════════ */
+#combos{background:var(--charcoal)}
+.combos-head{text-align:center;margin-bottom:48px}
+.combo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.combo-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;position:relative;transition:var(--trans);
+}
+.combo-card:hover{border-color:var(--fire);transform:translateY(-6px);box-shadow:0 0 40px rgba(255,107,0,0.2)}
+.combo-banner{
+  background:linear-gradient(135deg,var(--hot),var(--fire),var(--amber));
+  padding:20px 24px;text-align:center;
+}
+.combo-banner span{font-size:4rem;display:block;margin-bottom:6px;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.4))}
+.combo-banner .combo-save{
+  font-family:var(--font-disp);font-size:0.8rem;font-weight:900;
+  background:rgba(0,0,0,0.3);color:white;
+  padding:4px 14px;border-radius:20px;display:inline-block;letter-spacing:0.12em;text-transform:uppercase;
+}
+.combo-body{padding:20px 22px}
+.combo-name{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:8px}
+.combo-items{margin-bottom:14px}
+.combo-items li{
+  font-size:0.84rem;color:var(--muted);padding:4px 0;
+  border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;
+}
+.combo-items li::before{content:'✓';color:var(--fire);font-weight:700;flex-shrink:0}
+.combo-footer{display:flex;align-items:center;justify-content:space-between}
+.combo-price{font-family:var(--font-disp);font-size:1.6rem;font-weight:900;color:var(--fire)}
+.combo-orig{font-size:0.8rem;color:var(--subtle);text-decoration:line-through;margin-inline-start:4px}
+.combo-badge{
+  position:absolute;top:12px;right:12px;
+  background:var(--yellow);color:var(--black);
+  font-size:0.68rem;font-weight:900;letter-spacing:0.1em;text-transform:uppercase;
+  padding:5px 10px;border-radius:4px;
+}
+[dir="rtl"] .combo-badge{right:auto;left:12px}
+
+/* ═══════════════════════════════════════════
+   ORDER SECTION
+═══════════════════════════════════════════ */
+#order{
+  background:var(--black);
+  position:relative;overflow:hidden;
+}
+#order::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(255,107,0,0.07) 0%,transparent 70%);
+}
+.order-inner{position:relative;z-index:1}
+.order-head{text-align:center;margin-bottom:56px}
+.order-ctas{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:700px;margin:0 auto 56px}
+.order-cta{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:32px 28px;text-align:center;transition:var(--trans);
+}
+.order-cta:hover{border-color:var(--fire);transform:translateY(-4px);box-shadow:0 0 30px rgba(255,107,0,0.2)}
+.order-cta .oc-icon{font-size:2.8rem;margin-bottom:14px;display:block}
+.order-cta h3{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:6px}
+.order-cta p{font-size:0.85rem;color:var(--muted);margin-bottom:20px;line-height:1.5}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:900px;margin:0 auto}
+.step{text-align:center;position:relative}
+.step:not(:last-child)::after{
+  content:'';position:absolute;top:28px;inset-inline-end:-50%;
+  width:100%;height:1px;background:linear-gradient(90deg,var(--fire),transparent);
+  z-index:0;
+}
+[dir="rtl"] .step:not(:last-child)::after{inset-inline-end:auto;inset-inline-start:-50%}
+.step-num{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--fire),var(--hot));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-disp);font-size:1.5rem;font-weight:900;color:white;
+  margin:0 auto 14px;position:relative;z-index:1;
+  box-shadow:0 0 24px rgba(255,107,0,0.4);
+}
+.step h4{font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:5px}
+.step p{font-size:0.8rem;color:var(--muted);line-height:1.5}
+
+/* ═══════════════════════════════════════════
+   GALLERY
+═══════════════════════════════════════════ */
+#gallery{background:var(--charcoal)}
+.gallery-head{text-align:center;margin-bottom:48px}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(2,200px);
+  gap:12px;
+}
+.gi{border-radius:var(--r);overflow:hidden;cursor:pointer;position:relative;background:var(--card)}
+.gi:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gi:nth-child(4){grid-column:span 2}
+.gi-inner{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  font-size:4.5rem;position:relative;
+  transition:transform 0.4s ease;
+}
+.gi:hover .gi-inner{transform:scale(1.08)}
+.gi:nth-child(1) .gi-inner{font-size:7rem}
+.gi-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0);
+  display:flex;align-items:flex-end;padding:14px;
+  transition:background 0.3s;
+}
+.gi:hover .gi-overlay{background:rgba(255,107,0,0.25)}
+.gi-label{
+  font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:white;opacity:0;transform:translateY(6px);transition:var(--trans);
+}
+.gi:hover .gi-label{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════════════════
+   LOYALTY
+═══════════════════════════════════════════ */
+#loyalty{background:var(--black)}
+.loyalty-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.loyalty-visual{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:40px;text-align:center;
+}
+.loyalty-card{
+  background:linear-gradient(135deg,var(--fire),var(--hot));
+  border-radius:var(--r);padding:28px 24px;margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.loyalty-card::after{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='15' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+}
+.lc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;position:relative;z-index:1}
+.lc-logo{font-size:1.5rem;font-weight:900;color:white;font-family:var(--font-disp);letter-spacing:0.05em}
+.lc-chips{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+  position:relative;z-index:1;
+}
+.chip{
+  aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,0.3);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  background:rgba(255,255,255,0.1);
+}
+.chip.filled{background:rgba(255,255,255,0.9);border-color:white}
+.lc-name{font-size:0.8rem;color:rgba(255,255,255,0.7);position:relative;z-index:1;margin-top:16px}
+.loyalty-stamps{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.stamp{
+  width:48px;height:48px;border-radius:50%;
+  border:2px dashed var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+  transition:var(--trans);
+}
+.stamp.done{border:2px solid var(--fire);background:rgba(255,107,0,0.1);box-shadow:0 0 16px rgba(255,107,0,0.3)}
+.loyalty-prog p{font-size:0.85rem;color:var(--muted);text-align:center;margin-bottom:14px}
+.loyalty-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.loyalty-fill{height:100%;background:linear-gradient(90deg,var(--fire),var(--yellow));width:40%;border-radius:3px}
+.loyalty-text{}
+.loyalty-text .section-label{margin-bottom:16px}
+.loyalty-text h2{
+  font-family:var(--font-disp);font-size:clamp(2.4rem,4vw,3.6rem);
+  font-weight:900;text-transform:uppercase;color:var(--white);
+  line-height:1;margin-bottom:16px;
+}
+[lang="ar"] .loyalty-text h2{font-family:var(--font-ar)}
+.loyalty-text p{font-size:0.95rem;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.loyalty-steps{margin-bottom:28px}
+.ls{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}
+.ls-num{
+  width:32px;height:32px;flex-shrink:0;border-radius:6px;
+  background:rgba(255,107,0,0.15);border:1px solid rgba(255,107,0,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;font-weight:700;color:var(--fire);
+}
+.ls-text h4{font-size:0.95rem;font-weight:700;color:var(--white);margin-bottom:2px}
+.ls-text p{font-size:0.83rem;color:var(--muted)}
+
+/* ═══════════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════════ */
+#reviews{background:var(--charcoal)}
+.reviews-head{text-align:center;margin-bottom:56px}
+.rating-hero{
+  display:flex;align-items:center;justify-content:center;gap:48px;
+  margin-bottom:56px;flex-wrap:wrap;
+}
+.rh-num{
+  font-family:var(--font-disp);font-size:6rem;font-weight:900;
+  color:var(--fire);line-height:1;letter-spacing:-0.02em;
+}
+.rh-stars{font-size:1.8rem;color:var(--amber);letter-spacing:4px;margin-bottom:4px}
+.rh-count{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.r-bars{}
+.rb-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.rb-row span:first-child{width:40px;font-size:0.8rem;color:var(--muted);flex-shrink:0}
+.rb-track{flex:1;max-width:220px;height:6px;background:var(--card);border-radius:3px;overflow:hidden}
+.rb-fill{height:100%;background:linear-gradient(90deg,var(--fire),var(--yellow));border-radius:3px}
+.rb-row span:last-child{width:30px;font-size:0.75rem;color:var(--subtle);text-align:right}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px 24px;transition:var(--trans);position:relative;overflow:hidden;
+}
+.rev-card:hover{transform:translateY(-4px);border-color:rgba(255,107,0,0.3);box-shadow:0 0 30px rgba(255,107,0,0.1)}
+.rev-card::after{
+  content:'"';font-family:var(--font-disp);font-size:8rem;font-weight:900;
+  color:var(--fire);opacity:0.06;
+  position:absolute;top:-16px;right:10px;line-height:1;
+}
+[dir="rtl"] .rev-card::after{right:auto;left:10px}
+.rev-stars{color:var(--amber);font-size:0.9rem;letter-spacing:3px;margin-bottom:12px}
+.rev-text{font-size:0.92rem;color:var(--muted);line-height:1.65;font-style:italic;margin-bottom:18px}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-av{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--fire),var(--hot));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:700;color:white;flex-shrink:0;
+}
+.rev-name{font-size:0.88rem;font-weight:600;color:var(--white)}
+.rev-date{font-size:0.72rem;color:var(--subtle)}
+.rev-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.25);
+  color:var(--fire);padding:3px 8px;border-radius:4px;margin-top:8px;
+}
+
+/* ═══════════════════════════════════════════
+   LOCATION
+═══════════════════════════════════════════ */
+#location{background:var(--black)}
+.loc-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.loc-map{
+  width:100%;height:340px;border-radius:var(--r);
+  border:1px solid var(--border);background:var(--card);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.loc-map::before{
+  content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 39px,var(--border) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,var(--border) 40px);
+  opacity:0.5;
+}
+.loc-map-inner{position:relative;z-index:1;text-align:center}
+.loc-map-inner span{font-size:3rem;display:block;margin-bottom:8px;filter:drop-shadow(0 0 20px rgba(255,107,0,0.5))}
+.loc-map-inner p{font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--fire)}
+.loc-pulse{
+  position:absolute;width:60px;height:60px;
+  border-radius:50%;
+  animation:locPulse 2s ease-out infinite;
+  background:rgba(255,107,0,0.15);border:2px solid var(--fire);
+}
+@keyframes locPulse{0%{transform:scale(0.8);opacity:1}100%{transform:scale(2.5);opacity:0}}
+.loc-info{}
+.loc-info h2{
+  font-family:var(--font-disp);font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:900;text-transform:uppercase;color:var(--white);
+  line-height:1;margin-bottom:28px;
+}
+[lang="ar"] .loc-info h2{font-family:var(--font-ar)}
+.loc-item{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start}
+.loc-icon{
+  width:46px;height:46px;flex-shrink:0;border-radius:10px;
+  background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.25);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.loc-item-text h4{font-size:0.72rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--fire);margin-bottom:4px}
+.loc-item-text p{font-size:0.9rem;color:var(--muted);line-height:1.55}
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.hrow{display:flex;justify-content:space-between;font-size:0.86rem}
+.hrow .day{color:var(--muted)}
+.hrow .time{color:var(--amber);font-weight:600}
+.loc-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{
+  background:var(--charcoal);border-top:1px solid var(--border);
+  padding:56px 0 28px;
+}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.foot-brand{}
+.foot-logo-name{
+  font-family:var(--font-ar);font-size:1.4rem;font-weight:900;color:var(--white);
+  margin-bottom:4px;display:block;
+}
+.foot-logo-sub{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--fire);margin-bottom:16px;display:block}
+.foot-brand p{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.foot-socials{display:flex;gap:8px}
+.foot-soc{
+  width:36px;height:36px;border-radius:8px;
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;color:var(--muted);transition:var(--trans);
+}
+.foot-soc:hover{background:var(--fire);border-color:var(--fire);color:white}
+.foot-col h4{font-size:0.68rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--fire);margin-bottom:16px}
+.foot-col ul li{margin-bottom:9px}
+.foot-col ul li a{font-size:0.85rem;color:var(--muted);transition:color 0.2s}
+.foot-col ul li a:hover{color:var(--white)}
+.foot-bottom{
+  border-top:1px solid var(--border);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+}
+.foot-bottom p{font-size:0.78rem;color:var(--subtle)}
+.foot-fire{font-family:var(--font-disp);font-size:0.9rem;color:var(--fire);letter-spacing:0.1em;font-weight:700}
+
+/* ═══════════════════════════════════════════
+   FLOATING
+═══════════════════════════════════════════ */
+.floats{
+  position:fixed;bottom:24px;right:24px;z-index:900;
+  display:flex;flex-direction:column;gap:10px;align-items:flex-end;
+}
+[dir="rtl"] .floats{right:auto;left:24px;align-items:flex-start}
+.fab{
+  border:none;border-radius:50px;cursor:pointer;
+  display:flex;align-items:center;gap:8px;padding:13px 18px;
+  font-family:inherit;font-size:0.76rem;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;
+  transition:var(--trans);box-shadow:0 6px 24px rgba(0,0,0,0.4);
+  white-space:nowrap;position:relative;
+}
+.fab-wa{background:var(--green);color:white}
+.fab-wa:hover{transform:translateY(-2px) scale(1.03)}
+.fab-order{background:linear-gradient(135deg,var(--fire),var(--hot));color:white;box-shadow:0 6px 24px rgba(255,107,0,0.4)}
+.fab-order:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 36px rgba(255,107,0,0.6)}
+.fab-top{
+  width:44px;height:44px;border-radius:50%;padding:0;justify-content:center;
+  background:var(--card);border:1px solid var(--border);color:var(--white);
+}
+.fab-top:hover{background:var(--fire);border-color:var(--fire)}
+.wa-ring{
+  position:absolute;inset:0;border-radius:50px;
+  background:var(--green);animation:waPing 2s ease-out infinite;z-index:-1;
+}
+@keyframes waPing{0%{transform:scale(1);opacity:0.6}100%{transform:scale(1.5);opacity:0}}
+
+/* ═══════════════════════════════════════════
+   REVEAL
+═══════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.up{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal-right.up{opacity:1;transform:none}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-slash{display:none}
+  .hero-left{padding-top:100px}
+  .hero-right{min-height:320px}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .combo-grid{grid-template-columns:1fr 1fr}
+  .loc-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr 1fr}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .order-ctas{grid-template-columns:1fr}
+  .loyalty-wrap{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  section{padding:70px 0}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .why-grid{grid-template-columns:1fr}
+  .combo-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-grid .gi:nth-child(1){grid-column:span 2;grid-row:span 1}
+  .gallery-grid .gi:nth-child(4){grid-column:span 1}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .floats{bottom:16px;right:16px}
+  [dir="rtl"] .floats{right:auto;left:16px}
+  .hero-btns{flex-direction:column}
+  .hero-btns .btn{justify-content:center}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-grid .gi:nth-child(1){grid-column:span 1}
+  .foot-grid{grid-template-columns:1fr}
+  .rating-hero{gap:24px}
+}
+
+/* RTL overrides */
+[dir="rtl"] .nav-links a::after{transform-origin:right}
+[dir="rtl"] .step:not(:last-child)::after{background:linear-gradient(270deg,var(--fire),transparent)}
+</style>
+</head>
+<body>
+
+<!-- ════ FLOATING BUTTONS ════ -->
+<div class="floats">
+  <button class="fab fab-wa" onclick="window.open('https://wa.me/212600000000?text=مرحباً، أريد طلب شاورما 🌯','_blank')" style="position:relative">
+    <div class="wa-ring"></div>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span id="wa-fab-label">اطلب عبر واتساب</span>
+  </button>
+  <button class="fab fab-order" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+    <span id="order-fab-label">🌯 اطلب الآن</span>
+  </button>
+  <button class="fab fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+</div>
+
+<!-- ════ NAVBAR ════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="logo-moon">🌙</div>
+        <div class="logo-text">
+          <div class="logo-ar" id="logoText">شاورما القمر</div>
+          <div class="logo-sub">Casablanca 🔥</div>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" data-i18n="nav.home">الرئيسية</a></li>
+        <li><a href="#menu" data-i18n="nav.menu">القائمة</a></li>
+        <li><a href="#combos" data-i18n="nav.combos">الكومبو</a></li>
+        <li><a href="#order" data-i18n="nav.order">اطلب</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">المعرض</a></li>
+        <li><a href="#reviews" data-i18n="nav.reviews">التقييمات</a></li>
+        <li><a href="#location" data-i18n="nav.loc">موقعنا</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <button class="ltb active" onclick="setLang('ar')">AR</button>
+          <button class="ltb" onclick="setLang('fr')">FR</button>
+          <button class="ltb" onclick="setLang('en')">EN</button>
+        </div>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero" onclick="toggleMenu()" data-i18n="nav.home">الرئيسية</a>
+      <a href="#menu" onclick="toggleMenu()" data-i18n="nav.menu">القائمة</a>
+      <a href="#combos" onclick="toggleMenu()" data-i18n="nav.combos">الكومبو</a>
+      <a href="#order" onclick="toggleMenu()" data-i18n="nav.order">اطلب</a>
+      <a href="#gallery" onclick="toggleMenu()" data-i18n="nav.gallery">المعرض</a>
+      <a href="#reviews" onclick="toggleMenu()" data-i18n="nav.reviews">التقييمات</a>
+      <a href="#location" onclick="toggleMenu()" data-i18n="nav.loc">موقعنا</a>
+      <div class="mobile-lang">
+        <button class="ltb active" onclick="setLang('ar');toggleMenu()">AR</button>
+        <button class="ltb" onclick="setLang('fr');toggleMenu()">FR</button>
+        <button class="ltb" onclick="setLang('en');toggleMenu()">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ════ PROMO BANNER ════ -->
+<div class="promo-banner" id="promoBanner">
+  <span id="promoText">🔥 &nbsp; عرض اليوم: -20% على جميع الكومبو &nbsp; 🌯 &nbsp; استخدم رمز: KAMAR20 &nbsp; ⏰ &nbsp; حتى منتصف الليل</span>
+  <button class="pb-close" onclick="this.parentElement.style.display='none'">✕</button>
+</div>
+
+<!-- ════ COUNTDOWN ════ -->
+<div class="countdown-bar">
+  <span class="cd-label" id="cdLabel">⏳ ينتهي العرض خلال:</span>
+  <div class="cd-timer">
+    <div class="cd-block"><span class="cd-num" id="cdH">05</span><span class="cd-unit" id="cdHU">ساعة</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-block"><span class="cd-num" id="cdM">47</span><span class="cd-unit" id="cdMU">دقيقة</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-block"><span class="cd-num" id="cdS">33</span><span class="cd-unit" id="cdSU">ثانية</span></div>
+  </div>
+</div>
+
+<!-- ════ HERO ════ -->
+<section id="hero" style="padding:0">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-slash"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow reveal">
+          <span>🔥</span>
+          <span data-i18n="hero.badge">الدار البيضاء الأصيلة · منذ 2018</span>
+        </div>
+        <div class="reveal" style="transition-delay:0.1s">
+          <h1 class="hero-title">
+            <span class="fire-text" data-i18n="hero.t1">شاورما</span>
+            <span class="solid-text" data-i18n="hero.t2">القمر 🌙</span>
+          </h1>
+          <p class="hero-tagline" data-i18n="hero.tag">The Taste of Real Shawarma 🔥</p>
+        </div>
+        <p class="hero-desc reveal" style="transition-delay:0.2s" data-i18n="hero.desc">
+          لحم طري محمر، خبز طازج، صوص بيت خاص — شاورما بالحجم الكبير، بسعر ما كاين. توصيل سريع لجميع أحياء الدار البيضاء.
+        </p>
+        <div class="hero-btns reveal" style="transition-delay:0.3s">
+          <a href="https://wa.me/212600000000" target="_blank" class="btn btn-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span data-i18n="hero.cta1">اطلب عبر واتساب</span>
+          </a>
+          <a href="#" class="btn btn-glovo" onclick="alert('Glovo — قريباً!')">
+            <span>🛵</span>
+            <span data-i18n="hero.cta2">اطلب عبر Glovo</span>
+          </a>
+          <a href="#menu" class="btn btn-outline" data-i18n="hero.cta3">شوف القائمة</a>
+        </div>
+        <div class="hero-stats reveal" style="transition-delay:0.4s">
+          <div class="h-stat">
+            <span class="h-stat-num">3.9★</span>
+            <div class="h-stat-label" data-i18n="hero.s1">جوجل</div>
+          </div>
+          <div class="h-stat">
+            <span class="h-stat-num">+5K</span>
+            <div class="h-stat-label" data-i18n="hero.s2">طلب شهري</div>
+          </div>
+          <div class="h-stat">
+            <span class="h-stat-num">30دق</span>
+            <div class="h-stat-label" data-i18n="hero.s3">توصيل</div>
+          </div>
+          <div class="h-stat">
+            <span class="h-stat-num">15د+</span>
+            <div class="h-stat-label" data-i18n="hero.s4">من 15 درهم</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-food-wrap">
+          <div class="hero-food-emoji">🌯</div>
+        </div>
+        <div class="hero-badge hb1">
+          <span class="hb-dot fire"></span>
+          <span data-i18n="hb.1">🔥 لحم طازج يومياً</span>
+        </div>
+        <div class="hero-badge hb2">
+          <span class="hb-dot green"></span>
+          <span data-i18n="hb.2">⚡ توصيل 30 دقيقة</span>
+        </div>
+        <div class="hero-badge hb3">
+          <span class="hb-dot yellow"></span>
+          <span data-i18n="hb.3">💪 حصص كبيرة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-fire-lines"></div>
+</section>
+
+<!-- ════ MARQUEE ════ -->
+<div class="marquee">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ════ WHY US ════ -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">🔥</span>
+        <h3 data-i18n="why.1.t">لحم محمر على الجوج</h3>
+        <p data-i18n="why.1.d">لحم دجاج أو بقري يتحمص ببطء على الشواية الدوارة كل يوم.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">💪</span>
+        <h3 data-i18n="why.2.t">حصص كبيرة جديدة</h3>
+        <p data-i18n="why.2.d">استمعنا إليكم — الحصص الآن أكبر وأوفر قيمة من أي وقت مضى.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">⚡</span>
+        <h3 data-i18n="why.3.t">توصيل سريع</h3>
+        <p data-i18n="why.3.d">30 دقيقة لباب دارك. متاح عبر واتساب وGlovo طوال اليوم.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">💰</span>
+        <h3 data-i18n="why.4.t">أسعار ما كاين</h3>
+        <p data-i18n="why.4.d">من 15 درهم للشاورما الواحدة. كومبو كامل من 39 درهم فقط.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MENU ════ -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-head reveal">
+      <div class="section-label" data-i18n="menu.label">القائمة الكاملة</div>
+      <h2 class="display" style="font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white);margin-bottom:8px">
+        <span data-i18n="menu.t1">اختار</span> <span style="color:var(--fire)" data-i18n="menu.t2">طلبتك</span>
+      </h2>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="mt active" data-cat="all" data-i18n="tab.all">الكل</button>
+      <button class="mt" data-cat="shawarma" data-i18n="tab.sha">شاورما</button>
+      <button class="mt" data-cat="plates" data-i18n="tab.plates">أطباق</button>
+      <button class="mt" data-cat="sides" data-i18n="tab.sides">مقليات</button>
+      <button class="mt" data-cat="drinks" data-i18n="tab.drinks">مشروبات</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ════ COMBOS ════ -->
+<section id="combos">
+  <div class="container">
+    <div class="combos-head reveal">
+      <div class="section-label" data-i18n="combo.label">عروض الكومبو</div>
+      <h2 class="display" style="font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white);margin-bottom:8px">
+        <span data-i18n="combo.t1">الكومبو</span> <span style="color:var(--fire)" data-i18n="combo.t2">الأوفر</span>
+      </h2>
+      <p style="color:var(--muted);font-size:0.95rem" data-i18n="combo.sub">وفر أكثر مع مجموعاتنا الخاصة</p>
+    </div>
+    <div class="combo-grid" id="comboGrid"></div>
+  </div>
+</section>
+
+<!-- ════ ORDER ════ -->
+<section id="order">
+  <div class="container order-inner">
+    <div class="order-head reveal">
+      <div class="section-label" data-i18n="ord.label">اطلب الآن</div>
+      <h2 class="display" style="font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white);margin-bottom:8px">
+        <span data-i18n="ord.t1">بسهولة</span> <span style="color:var(--fire)" data-i18n="ord.t2">وسرعة</span>
+      </h2>
+    </div>
+    <div class="order-ctas reveal">
+      <div class="order-cta">
+        <span class="oc-icon">💬</span>
+        <h3 data-i18n="ord.wa.t">واتساب</h3>
+        <p data-i18n="ord.wa.d">ابعث رسالة مباشرة — رد سريع وتأكيد فوري لطلبك</p>
+        <a href="https://wa.me/212600000000" target="_blank" class="btn btn-wa" style="width:100%;justify-content:center">
+          <span data-i18n="ord.wa.btn">اطلب عبر واتساب</span>
+        </a>
+      </div>
+      <div class="order-cta">
+        <span class="oc-icon">🛵</span>
+        <h3 data-i18n="ord.glovo.t">Glovo</h3>
+        <p data-i18n="ord.glovo.d">اطلب عبر تطبيق Glovo — توصيل سريع لباب دارك</p>
+        <button class="btn btn-glovo" style="width:100%;justify-content:center" onclick="alert('Glovo — قريباً!')">
+          <span data-i18n="ord.glovo.btn">اطلب عبر Glovo</span>
+        </button>
+      </div>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4 data-i18n="step.1.t">اختار</h4>
+        <p data-i18n="step.1.d">اختار من قائمتنا أو من عروض الكومبو</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4 data-i18n="step.2.t">ابعث</h4>
+        <p data-i18n="step.2.d">ابعث طلبك عبر واتساب أو Glovo</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4 data-i18n="step.3.t">تأكيد</h4>
+        <p data-i18n="step.3.d">نؤكد الطلب خلال دقيقتين</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4 data-i18n="step.4.t">استمتع</h4>
+        <p data-i18n="step.4.d">طلبك يوصل في أقل من 30 دقيقة 🔥</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ GALLERY ════ -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-head reveal">
+      <div class="section-label" data-i18n="gal.label">من المطبخ</div>
+      <h2 class="display" style="font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white)">
+        <span data-i18n="gal.t1">شوف</span> <span style="color:var(--fire)" data-i18n="gal.t2">كيف كاين 😍</span>
+      </h2>
+    </div>
+    <div class="gallery-grid reveal" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ════ LOYALTY ════ -->
+<section id="loyalty">
+  <div class="container">
+    <div class="loyalty-wrap">
+      <div class="loyalty-visual reveal">
+        <div class="loyalty-card">
+          <div class="lc-top">
+            <div class="lc-logo">AL KAMAR 🌙</div>
+            <div style="font-size:1.8rem">🌯</div>
+          </div>
+          <div class="lc-chips">
+            <div class="chip filled">✓</div>
+            <div class="chip filled">✓</div>
+            <div class="chip">🌯</div>
+            <div class="chip">🌯</div>
+            <div class="chip">🌯</div>
+          </div>
+          <div class="lc-name" data-i18n="loyal.card">بطاقة الولاء — 5 شاورما = واحدة مجانية</div>
+        </div>
+        <div class="loyalty-stamps">
+          <div class="stamp done">🌯</div>
+          <div class="stamp done">🌯</div>
+          <div class="stamp">🌑</div>
+          <div class="stamp">🌑</div>
+          <div class="stamp">🎁</div>
+        </div>
+        <div class="loyalty-prog">
+          <p data-i18n="loyal.prog">2 من 5 — الشاورما المجانية تقترب 🔥</p>
+          <div class="loyalty-bar"><div class="loyalty-fill"></div></div>
+        </div>
+      </div>
+      <div class="loyalty-text reveal reveal-right" style="transition-delay:0.2s">
+        <div class="section-label" data-i18n="loyal.label">نظام الولاء</div>
+        <h2 data-i18n="loyal.t">5 شاورما = واحدة مجانية 🎁</h2>
+        <p data-i18n="loyal.desc">كل طلب يعطيك نقطة. عند 5 نقاط، شاورما كاملة مجانية! طلب عبر واتساب وقول "مع بطاقتي".</p>
+        <div class="loyalty-steps">
+          <div class="ls"><div class="ls-num">1</div><div class="ls-text"><h4 data-i18n="ls.1.t">اطلب</h4><p data-i18n="ls.1.d">كل طلبة = نقطة واحدة</p></div></div>
+          <div class="ls"><div class="ls-num">2</div><div class="ls-text"><h4 data-i18n="ls.2.t">اجمع</h4><p data-i18n="ls.2.d">5 نقاط = شاورما مجانية</p></div></div>
+          <div class="ls"><div class="ls-num">3</div><div class="ls-text"><h4 data-i18n="ls.3.t">استمتع</h4><p data-i18n="ls.3.d">طلب بدون ما تحسب! 🎉</p></div></div>
+        </div>
+        <a href="https://wa.me/212600000000?text=بغيت نبدأ بطاقة الولاء 🌯" target="_blank" class="btn btn-fire" data-i18n="loyal.btn">ابدأ بطاقتي الآن</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ REVIEWS ════ -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-head reveal">
+      <div class="section-label" data-i18n="rev.label">آراء الزبائن</div>
+      <h2 class="display" style="font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white)">
+        <span data-i18n="rev.t1">الناس</span> <span style="color:var(--fire)" data-i18n="rev.t2">قالوا 🗣️</span>
+      </h2>
+    </div>
+    <div class="rating-hero reveal">
+      <div>
+        <div class="rh-num">3.9</div>
+        <div class="rh-stars">★★★★☆</div>
+        <div class="rh-count" data-i18n="rev.count">+250 تقييم جوجل</div>
+      </div>
+      <div class="r-bars">
+        <div class="rb-row"><span>5★</span><div class="rb-track"><div class="rb-fill" style="width:45%"></div></div><span>45%</span></div>
+        <div class="rb-row"><span>4★</span><div class="rb-track"><div class="rb-fill" style="width:30%"></div></div><span>30%</span></div>
+        <div class="rb-row"><span>3★</span><div class="rb-track"><div class="rb-fill" style="width:14%"></div></div><span>14%</span></div>
+        <div class="rb-row"><span>2★</span><div class="rb-track"><div class="rb-fill" style="width:7%"></div></div><span>7%</span></div>
+        <div class="rb-row"><span>1★</span><div class="rb-track"><div class="rb-fill" style="width:4%"></div></div><span>4%</span></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;max-width:260px">
+        <div style="font-size:2rem;margin-bottom:8px">💪</div>
+        <p style="font-size:0.88rem;color:var(--white);font-weight:600;margin-bottom:4px" data-i18n="rev.improve.t">حصص أكبر — محسنة!</p>
+        <p style="font-size:0.8rem;color:var(--muted)" data-i18n="rev.improve.d">استمعنا لتعليقاتكم وزدنا الكميات. تعالوا وتأكدوا!</p>
+      </div>
+    </div>
+    <div class="reviews-grid reveal" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<!-- ════ LOCATION ════ -->
+<section id="location">
+  <div class="container">
+    <div class="loc-grid">
+      <div class="reveal">
+        <div class="loc-map">
+          <div class="loc-pulse"></div>
+          <div class="loc-map-inner">
+            <span>📍</span>
+            <p data-i18n="loc.label">شاورما القمر · الدار البيضاء</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="section-label" data-i18n="loc.sec">موقعنا</div>
+        <h2 class="loc-info" data-i18n="loc.t">جيناك<br/><span style="color:var(--fire)">من الدار البيضاء</span></h2>
+        <br/>
+        <div class="loc-item">
+          <div class="loc-icon">📍</div>
+          <div class="loc-item-text">
+            <h4 data-i18n="loc.addr.l">العنوان</h4>
+            <p data-i18n="loc.addr.v">الدار البيضاء، المغرب</p>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">📞</div>
+          <div class="loc-item-text">
+            <h4 data-i18n="loc.phone.l">الهاتف</h4>
+            <p><a href="tel:+212600000000" style="color:var(--amber)">+212 6 00 00 00 00</a></p>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">🕐</div>
+          <div class="loc-item-text">
+            <h4 data-i18n="loc.hours.l">أوقات العمل</h4>
+            <div class="hours-grid">
+              <div class="hrow"><span class="day" data-i18n="loc.h.wd">الاثنين – الجمعة</span><span class="time">14:00 – 02:00</span></div>
+              <div class="hrow"><span class="day" data-i18n="loc.h.wk">السبت – الأحد</span><span class="time">13:00 – 03:00</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="loc-ctas">
+          <a href="https://wa.me/212600000000" target="_blank" class="btn btn-wa">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span data-i18n="loc.wa">اطلب الآن</span>
+          </a>
+          <a href="tel:+212600000000" class="btn btn-outline">
+            <span>📞</span>
+            <span data-i18n="loc.call">اتصل بنا</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="foot-logo-name">شاورما القمر 🌙</span>
+        <span class="foot-logo-sub">Shawarma Al Kamar · Casablanca</span>
+        <p data-i18n="foot.desc">أفضل شاورما في الدار البيضاء. طازج، سريع، ولذيذ بالكمال. توصيل 7 أيام في الأسبوع.</p>
+        <div class="foot-socials">
+          <a class="foot-soc" href="#">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="foot-soc" href="#">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a class="foot-soc" href="https://wa.me/212600000000">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.nav">التنقل</h4>
+        <ul>
+          <li><a href="#hero" data-i18n="nav.home">الرئيسية</a></li>
+          <li><a href="#menu" data-i18n="nav.menu">القائمة</a></li>
+          <li><a href="#combos" data-i18n="nav.combos">الكومبو</a></li>
+          <li><a href="#order" data-i18n="nav.order">اطلب</a></li>
+          <li><a href="#reviews" data-i18n="nav.reviews">التقييمات</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.menu.l">تخصصاتنا</h4>
+        <ul>
+          <li><a href="#menu">شاورما دجاج</a></li>
+          <li><a href="#menu">شاورما لحم</a></li>
+          <li><a href="#combos">كومبو العائلة</a></li>
+          <li><a href="#menu">بطاطس مقلية</a></li>
+          <li><a href="#loyalty">بطاقة الولاء</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.info">معلومات</h4>
+        <ul>
+          <li><a href="#">الدار البيضاء، المغرب</a></li>
+          <li><a href="tel:+212600000000">+212 6 00 00 00 00</a></li>
+          <li><a href="#" data-i18n="foot.open">مفتوح من 2م – 2ص</a></li>
+          <li><a href="https://wa.me/212600000000">واتساب</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p data-i18n="foot.copy">© 2024 شاورما القمر – جميع الحقوق محفوظة.</p>
+      <p class="foot-fire">🔥 THE TASTE OF REAL SHAWARMA ✦</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════ JAVASCRIPT ════ -->
+<script>
+/* ─── TRANSLATIONS ───────────────────────────── */
+const T = {
+  ar: {
+    "nav.home":"الرئيسية","nav.menu":"القائمة","nav.combos":"الكومبو",
+    "nav.order":"اطلب","nav.gallery":"المعرض","nav.reviews":"التقييمات","nav.loc":"موقعنا",
+    "hero.badge":"الدار البيضاء الأصيلة · منذ 2018",
+    "hero.t1":"شاورما","hero.t2":"القمر 🌙",
+    "hero.tag":"The Taste of Real Shawarma 🔥",
+    "hero.desc":"لحم طري محمر، خبز طازج، صوص بيت خاص — شاورما بالحجم الكبير، بسعر ما كاين.",
+    "hero.cta1":"اطلب عبر واتساب","hero.cta2":"اطلب عبر Glovo","hero.cta3":"شوف القائمة",
+    "hero.s1":"جوجل","hero.s2":"طلب شهري","hero.s3":"توصيل","hero.s4":"من 15 درهم",
+    "hb.1":"🔥 لحم طازج يومياً","hb.2":"⚡ توصيل 30 دقيقة","hb.3":"💪 حصص كبيرة",
+    "why.1.t":"لحم محمر على الجوج","why.1.d":"لحم دجاج أو بقري يتحمص ببطء على الشواية الدوارة كل يوم.",
+    "why.2.t":"حصص كبيرة جديدة","why.2.d":"استمعنا إليكم — الحصص الآن أكبر وأوفر قيمة من أي وقت مضى.",
+    "why.3.t":"توصيل سريع","why.3.d":"30 دقيقة لباب دارك. متاح عبر واتساب وGlovo طوال اليوم.",
+    "why.4.t":"أسعار ما كاين","why.4.d":"من 15 درهم للشاورما الواحدة. كومبو كامل من 39 درهم فقط.",
+    "menu.label":"القائمة الكاملة","menu.t1":"اختار","menu.t2":"طلبتك",
+    "tab.all":"الكل","tab.sha":"شاورما","tab.plates":"أطباق","tab.sides":"مقليات","tab.drinks":"مشروبات",
+    "combo.label":"عروض الكومبو","combo.t1":"الكومبو","combo.t2":"الأوفر","combo.sub":"وفر أكثر مع مجموعاتنا الخاصة",
+    "ord.label":"اطلب الآن","ord.t1":"بسهولة","ord.t2":"وسرعة",
+    "ord.wa.t":"واتساب","ord.wa.d":"ابعث رسالة مباشرة — رد سريع وتأكيد فوري لطلبك",
+    "ord.wa.btn":"اطلب عبر واتساب",
+    "ord.glovo.t":"Glovo","ord.glovo.d":"اطلب عبر تطبيق Glovo — توصيل سريع لباب دارك","ord.glovo.btn":"اطلب عبر Glovo",
+    "step.1.t":"اختار","step.1.d":"اختار من قائمتنا أو من عروض الكومبو",
+    "step.2.t":"ابعث","step.2.d":"ابعث طلبك عبر واتساب أو Glovo",
+    "step.3.t":"تأكيد","step.3.d":"نؤكد الطلب خلال دقيقتين",
+    "step.4.t":"استمتع","step.4.d":"طلبك يوصل في أقل من 30 دقيقة 🔥",
+    "gal.label":"من المطبخ","gal.t1":"شوف","gal.t2":"كيف كاين 😍",
+    "loyal.card":"بطاقة الولاء — 5 شاورما = واحدة مجانية",
+    "loyal.prog":"2 من 5 — الشاورما المجانية تقترب 🔥",
+    "loyal.label":"نظام الولاء","loyal.t":"5 شاورما = واحدة مجانية 🎁",
+    "loyal.desc":"كل طلب يعطيك نقطة. عند 5 نقاط، شاورما كاملة مجانية!",
+    "ls.1.t":"اطلب","ls.1.d":"كل طلبة = نقطة واحدة",
+    "ls.2.t":"اجمع","ls.2.d":"5 نقاط = شاورما مجانية",
+    "ls.3.t":"استمتع","ls.3.d":"طلب بدون ما تحسب! 🎉",
+    "loyal.btn":"ابدأ بطاقتي الآن",
+    "rev.label":"آراء الزبائن","rev.t1":"الناس","rev.t2":"قالوا 🗣️","rev.count":"+250 تقييم جوجل",
+    "rev.improve.t":"حصص أكبر — محسنة!","rev.improve.d":"استمعنا لتعليقاتكم وزدنا الكميات. تعالوا وتأكدوا!",
+    "loc.label":"شاورما القمر · الدار البيضاء","loc.sec":"موقعنا",
+    "loc.t":"جيناك من الدار البيضاء",
+    "loc.addr.l":"العنوان","loc.addr.v":"الدار البيضاء، المغرب",
+    "loc.phone.l":"الهاتف","loc.hours.l":"أوقات العمل",
+    "loc.h.wd":"الاثنين – الجمعة","loc.h.wk":"السبت – الأحد",
+    "loc.wa":"اطلب الآن","loc.call":"اتصل بنا",
+    "foot.desc":"أفضل شاورما في الدار البيضاء. طازج، سريع، ولذيذ بالكمال.",
+    "foot.nav":"التنقل","foot.menu.l":"تخصصاتنا","foot.info":"معلومات",
+    "foot.open":"مفتوح من 2م – 2ص","foot.copy":"© 2024 شاورما القمر – جميع الحقوق محفوظة.",
+    "wa-fab-label":"اطلب عبر واتساب","order-fab-label":"🌯 اطلب الآن",
+    "promo.text":"🔥 عرض اليوم: -20% على جميع الكومبو 🌯 استخدم رمز: KAMAR20 ⏰ حتى منتصف الليل",
+    "cd.label":"⏳ ينتهي العرض خلال:","cd.h":"ساعة","cd.m":"دقيقة","cd.s":"ثانية"
+  },
+  fr: {
+    "nav.home":"Accueil","nav.menu":"Menu","nav.combos":"Combos",
+    "nav.order":"Commander","nav.gallery":"Galerie","nav.reviews":"Avis","nav.loc":"Localisation",
+    "hero.badge":"Casablanca Authentique · Depuis 2018",
+    "hero.t1":"SHAWARMA","hero.t2":"AL KAMAR 🌙",
+    "hero.tag":"The Taste of Real Shawarma 🔥",
+    "hero.desc":"Viande tendre grillée, pain frais, sauce maison — des portions généreuses à prix imbattable. Livraison rapide à Casablanca.",
+    "hero.cta1":"Commander via WhatsApp","hero.cta2":"Commander via Glovo","hero.cta3":"Voir la Carte",
+    "hero.s1":"Google","hero.s2":"Cmds/mois","hero.s3":"Livraison","hero.s4":"Dès 15 MAD",
+    "hb.1":"🔥 Viande fraîche / jour","hb.2":"⚡ Livraison 30 min","hb.3":"💪 Portions XL",
+    "why.1.t":"Grillé à la broche","why.1.d":"Poulet ou bœuf grillé lentement sur broche rotative chaque jour.",
+    "why.2.t":"Nouvelles portions XL","why.2.d":"On vous a écouté — les portions sont maintenant plus généreuses.",
+    "why.3.t":"Livraison rapide","why.3.d":"30 minutes jusqu'à votre porte via WhatsApp ou Glovo.",
+    "why.4.t":"Prix imbattables","why.4.d":"Shawarma dès 15 MAD. Combo complet dès 39 MAD.",
+    "menu.label":"Menu Complet","menu.t1":"CHOISISSEZ","menu.t2":"VOTRE PLAT",
+    "tab.all":"Tout","tab.sha":"Shawarma","tab.plates":"Plats","tab.sides":"Frites","tab.drinks":"Boissons",
+    "combo.label":"Offres Combos","combo.t1":"LES COMBOS","combo.t2":"BEST VALUE","combo.sub":"Économisez plus avec nos formules spéciales",
+    "ord.label":"Commander","ord.t1":"RAPIDE","ord.t2":"& SIMPLE",
+    "ord.wa.t":"WhatsApp","ord.wa.d":"Envoyez un message direct — réponse rapide et confirmation immédiate.",
+    "ord.wa.btn":"Commander via WhatsApp",
+    "ord.glovo.t":"Glovo","ord.glovo.d":"Commandez via l'app Glovo — livraison rapide à votre porte.","ord.glovo.btn":"Commander via Glovo",
+    "step.1.t":"Choisissez","step.1.d":"Sélectionnez dans notre menu ou nos combos",
+    "step.2.t":"Envoyez","step.2.d":"Envoyez votre commande via WhatsApp ou Glovo",
+    "step.3.t":"Confirmez","step.3.d":"Confirmation de commande sous 2 minutes",
+    "step.4.t":"Régalez-vous","step.4.d":"Votre commande livrée en moins de 30 minutes 🔥",
+    "gal.label":"De Notre Cuisine","gal.t1":"REGARDEZ","gal.t2":"ÇA A L'AIR BON 😍",
+    "loyal.card":"Carte fidélité — 5 shawarma = 1 gratuit",
+    "loyal.prog":"2 sur 5 — le shawarma gratuit approche 🔥",
+    "loyal.label":"Programme Fidélité","loyal.t":"5 SHAWARMA = 1 GRATUIT 🎁",
+    "loyal.desc":"Chaque commande vous donne 1 point. À 5 points, un shawarma offert!",
+    "ls.1.t":"Commandez","ls.1.d":"Chaque commande = 1 point",
+    "ls.2.t":"Cumulez","ls.2.d":"5 points = 1 shawarma gratuit",
+    "ls.3.t":"Savourez","ls.3.d":"Une commande sans payer! 🎉",
+    "loyal.btn":"Démarrer ma carte maintenant",
+    "rev.label":"Avis Clients","rev.t1":"ILS ONT","rev.t2":"PARLÉ 🗣️","rev.count":"+250 avis Google",
+    "rev.improve.t":"Portions XL — améliorées!","rev.improve.d":"On a écouté vos retours et augmenté les portions. Venez vérifier!",
+    "loc.label":"Al Kamar · Casablanca","loc.sec":"Notre Adresse",
+    "loc.t":"On vient à vous sur Casablanca",
+    "loc.addr.l":"Adresse","loc.addr.v":"Casablanca, Maroc",
+    "loc.phone.l":"Téléphone","loc.hours.l":"Horaires",
+    "loc.h.wd":"Lun – Ven","loc.h.wk":"Sam – Dim",
+    "loc.wa":"Commander maintenant","loc.call":"Appeler",
+    "foot.desc":"Le meilleur shawarma de Casablanca. Frais, rapide et délicieux.",
+    "foot.nav":"Navigation","foot.menu.l":"Spécialités","foot.info":"Infos",
+    "foot.open":"Ouvert de 14h à 2h","foot.copy":"© 2024 Shawarma Al Kamar – Tous droits réservés.",
+    "wa-fab-label":"Commander WhatsApp","order-fab-label":"🌯 Commander",
+    "promo.text":"🔥 Offre du jour: -20% sur tous les combos 🌯 Code: KAMAR20 ⏰ Jusqu'à minuit",
+    "cd.label":"⏳ L'offre expire dans:","cd.h":"h","cd.m":"min","cd.s":"sec"
+  },
+  en: {
+    "nav.home":"Home","nav.menu":"Menu","nav.combos":"Combos",
+    "nav.order":"Order","nav.gallery":"Gallery","nav.reviews":"Reviews","nav.loc":"Location",
+    "hero.badge":"Authentic Casablanca · Since 2018",
+    "hero.t1":"SHAWARMA","hero.t2":"AL KAMAR 🌙",
+    "hero.tag":"The Taste of Real Shawarma 🔥",
+    "hero.desc":"Tender grilled meat, fresh bread, house sauce — generous portions at unbeatable prices. Fast delivery across Casablanca.",
+    "hero.cta1":"Order via WhatsApp","hero.cta2":"Order via Glovo","hero.cta3":"View Menu",
+    "hero.s1":"Google","hero.s2":"Orders/mo","hero.s3":"Delivery","hero.s4":"From 15 MAD",
+    "hb.1":"🔥 Fresh meat daily","hb.2":"⚡ 30-min delivery","hb.3":"💪 XL portions",
+    "why.1.t":"Grilled on Spit","why.1.d":"Chicken or beef slow-grilled on a rotating spit every day.",
+    "why.2.t":"New XL Portions","why.2.d":"We listened — portions are now bigger and better value than ever.",
+    "why.3.t":"Fast Delivery","why.3.d":"30 minutes to your door via WhatsApp or Glovo, all day.",
+    "why.4.t":"Unbeatable Prices","why.4.d":"Shawarma from 15 MAD. Full combo from only 39 MAD.",
+    "menu.label":"Full Menu","menu.t1":"CHOOSE","menu.t2":"YOUR ORDER",
+    "tab.all":"All","tab.sha":"Shawarma","tab.plates":"Plates","tab.sides":"Fries","tab.drinks":"Drinks",
+    "combo.label":"Combo Deals","combo.t1":"BEST","combo.t2":"COMBOS","combo.sub":"Save more with our special combo deals",
+    "ord.label":"Order Now","ord.t1":"FAST","ord.t2":"& EASY",
+    "ord.wa.t":"WhatsApp","ord.wa.d":"Send a direct message — quick reply and instant order confirmation.",
+    "ord.wa.btn":"Order via WhatsApp",
+    "ord.glovo.t":"Glovo","ord.glovo.d":"Order via the Glovo app — fast delivery to your door.","ord.glovo.btn":"Order via Glovo",
+    "step.1.t":"Choose","step.1.d":"Pick from our menu or combo deals",
+    "step.2.t":"Send","step.2.d":"Send your order via WhatsApp or Glovo",
+    "step.3.t":"Confirm","step.3.d":"Order confirmed within 2 minutes",
+    "step.4.t":"Enjoy","step.4.d":"Your order delivered in under 30 minutes 🔥",
+    "gal.label":"From Our Kitchen","gal.t1":"LOOK AT","gal.t2":"HOW GOOD 😍",
+    "loyal.card":"Loyalty card — 5 shawarma = 1 free",
+    "loyal.prog":"2 of 5 — free shawarma is getting closer 🔥",
+    "loyal.label":"Loyalty Program","loyal.t":"5 SHAWARMA = 1 FREE 🎁",
+    "loyal.desc":"Every order gives you 1 point. At 5 points, a free shawarma!",
+    "ls.1.t":"Order","ls.1.d":"Every order = 1 point",
+    "ls.2.t":"Collect","ls.2.d":"5 points = 1 free shawarma",
+    "ls.3.t":"Enjoy","ls.3.d":"An order without paying! 🎉",
+    "loyal.btn":"Start my card now",
+    "rev.label":"Customer Reviews","rev.t1":"THEY","rev.t2":"SPOKE 🗣️","rev.count":"+250 Google reviews",
+    "rev.improve.t":"XL Portions — improved!","rev.improve.d":"We listened to your feedback and increased portions. Come and see!",
+    "loc.label":"Al Kamar · Casablanca","loc.sec":"Our Location",
+    "loc.t":"We come to you in Casablanca",
+    "loc.addr.l":"Address","loc.addr.v":"Casablanca, Morocco",
+    "loc.phone.l":"Phone","loc.hours.l":"Opening Hours",
+    "loc.h.wd":"Mon – Fri","loc.h.wk":"Sat – Sun",
+    "loc.wa":"Order now","loc.call":"Call us",
+    "foot.desc":"The best shawarma in Casablanca. Fresh, fast and delicious.",
+    "foot.nav":"Navigation","foot.menu.l":"Specialties","foot.info":"Info",
+    "foot.open":"Open 2pm – 2am","foot.copy":"© 2024 Shawarma Al Kamar – All rights reserved.",
+    "wa-fab-label":"Order on WhatsApp","order-fab-label":"🌯 Order Now",
+    "promo.text":"🔥 Today's deal: -20% on all combos 🌯 Code: KAMAR20 ⏰ Until midnight",
+    "cd.label":"⏳ Offer expires in:","cd.h":"h","cd.m":"min","cd.s":"sec"
+  }
+};
+
+/* ─── MENU DATA ──────────────────────────────── */
+const MENU_DATA = [
+  {cat:"shawarma",em:"🌯",bg:"linear-gradient(140deg,#1a0a00,#ff6b00)",
+   n_ar:"شاورما دجاج كلاسيك",n_fr:"Shawarma Poulet Classic",n_en:"Classic Chicken Shawarma",
+   s_ar:"حجم كبير جديد",s_fr:"Nouvelle grande taille",s_en:"New XL size",
+   d_ar:"دجاج محمر بتوابل بيت، طماطم، خيار، صوص ثوم في خبز طازج.",
+   d_fr:"Poulet grillé épicé maison, tomate, concombre, sauce ail en pain frais.",
+   d_en:"Spiced grilled chicken, tomato, cucumber, garlic sauce in fresh bread.",
+   price:20,tag:"hot"},
+  {cat:"shawarma",em:"🥩",bg:"linear-gradient(140deg,#1a0500,#c9290a)",
+   n_ar:"شاورما لحم بقري",n_fr:"Shawarma Bœuf",n_en:"Beef Shawarma",
+   s_ar:"اللحم الأصلي",s_fr:"La vraie viande",s_en:"The real beef",
+   d_ar:"لحم بقري طري مع تتبيلة خاصة، طازج كل يوم على الشواية.",
+   d_fr:"Bœuf tendre avec marinade spéciale, frais chaque jour sur broche.",
+   d_en:"Tender beef with special marinade, fresh daily on the spit.",
+   price:25,tag:"hot"},
+  {cat:"shawarma",em:"🌮",bg:"linear-gradient(140deg,#0a1500,#4a8000)",
+   n_ar:"شاورما مشكلة",n_fr:"Shawarma Mixte",n_en:"Mixed Shawarma",
+   s_ar:"دجاج + لحم",s_fr:"Poulet + Bœuf",s_en:"Chicken + Beef",
+   d_ar:"مزيج من دجاج ولحم بقري، الأفضل للراغبين في التنوع.",
+   d_fr:"Mélange poulet et bœuf, idéal pour ceux qui veulent les deux.",
+   d_en:"Chicken and beef mix, perfect for those wanting both.",
+   price:30,tag:"new"},
+  {cat:"plates",em:"🍽️",bg:"linear-gradient(140deg,#1a0800,#8a4000)",
+   n_ar:"طبق شاورما دجاج",n_fr:"Assiette Shawarma Poulet",n_en:"Chicken Shawarma Plate",
+   s_ar:"مع أرز وسلطة",s_fr:"Avec riz et salade",s_en:"With rice and salad",
+   d_ar:"شاورما دجاج مع أرز مبهر، سلطة طازجة وخبز.",
+   d_fr:"Shawarma poulet avec riz épicé, salade fraîche et pain.",
+   d_en:"Chicken shawarma with spiced rice, fresh salad and bread.",
+   price:45,tag:"big"},
+  {cat:"plates",em:"🥗",bg:"linear-gradient(140deg,#0a1a00,#3a6000)",
+   n_ar:"طبق مشكل",n_fr:"Assiette Mixte",n_en:"Mixed Plate",
+   s_ar:"للجوع الحقيقي",s_fr:"Pour la vraie faim",s_en:"For real hunger",
+   d_ar:"طبق كامل: دجاج + لحم + بطاطس + أرز + سلطة.",
+   d_fr:"Assiette complète: poulet + bœuf + frites + riz + salade.",
+   d_en:"Full plate: chicken + beef + fries + rice + salad.",
+   price:55,tag:"hot"},
+  {cat:"sides",em:"🍟",bg:"linear-gradient(140deg,#1a1000,#c9730a)",
+   n_ar:"بطاطس مقلية",n_fr:"Frites Maison",n_en:"Homemade Fries",
+   s_ar:"مقرمشة ولذيذة",s_fr:"Croustillantes",s_en:"Crispy & golden",
+   d_ar:"بطاطس مقلية طازجة مع صوص كاتشاب أو مايونيز.",
+   d_fr:"Frites fraîches avec ketchup ou mayo.",
+   d_en:"Fresh cut fries with ketchup or mayo.",
+   price:15,tag:""},
+  {cat:"sides",em:"🥙",bg:"linear-gradient(140deg,#1a0a00,#7a3000)",
+   n_ar:"فلافل",n_fr:"Falafel",n_en:"Falafel",
+   s_ar:"نباتي 100%",s_fr:"100% végétal",s_en:"100% plant-based",
+   d_ar:"كرات الحمص المقلية مع صوص الطحينة.",
+   d_fr:"Boulettes de pois chiches frites avec sauce tahini.",
+   d_en:"Fried chickpea balls with tahini sauce.",
+   price:18,tag:"new"},
+  {cat:"drinks",em:"🥤",bg:"linear-gradient(140deg,#001a1a,#006060)",
+   n_ar:"عصير طبيعي",n_fr:"Jus Naturel",n_en:"Fresh Juice",
+   s_ar:"طازج 100%",s_fr:"100% frais",s_en:"100% fresh",
+   d_ar:"عصير برتقال أو تفاح أو ليمون طازج.",
+   d_fr:"Jus d'orange, pomme ou citron frais.",
+   d_en:"Fresh orange, apple or lemon juice.",
+   price:15,tag:""},
+  {cat:"drinks",em:"🧃",bg:"linear-gradient(140deg,#1a0a00,#6b0a00)",
+   n_ar:"مشروبات غازية",n_fr:"Boissons Gazeuses",n_en:"Soft Drinks",
+   s_ar:"بارد ومنعش",s_fr:"Froid et rafraîchissant",s_en:"Cold & refreshing",
+   d_ar:"كوكا كولا، فانتا، سبرايت — بارد دائماً.",
+   d_fr:"Coca-Cola, Fanta, Sprite — toujours froid.",
+   d_en:"Coca-Cola, Fanta, Sprite — always cold.",
+   price:10,tag:""},
+];
+
+const COMBOS = [
+  {
+    em:"🌯🍟🥤",save:"وفر 15 درهم",save_fr:"Éco. 15 MAD",save_en:"Save 15 MAD",
+    n_ar:"كومبو الأساسي",n_fr:"Combo Essentiel",n_en:"Essential Combo",
+    items_ar:["شاورما دجاج (كبير)","بطاطس مقلية","مشروب غازي"],
+    items_fr:["Shawarma poulet (grand)","Frites maison","Boisson gazeuse"],
+    items_en:["Chicken shawarma (large)","Homemade fries","Soft drink"],
+    price:39, orig:54, badge:"الأكثر طلباً", badge_fr:"Le + Populaire", badge_en:"Most Popular"
+  },
+  {
+    em:"🥩🌯🍟🥤",save:"وفر 25 درهم",save_fr:"Éco. 25 MAD",save_en:"Save 25 MAD",
+    n_ar:"كومبو الملك",n_fr:"Combo Royal",n_en:"Royal Combo",
+    items_ar:["شاورما لحم (كبير)","شاورما دجاج","بطاطس مقلية","مشروب غازي"],
+    items_fr:["Shawarma bœuf (grand)","Shawarma poulet","Frites","Boisson gazeuse"],
+    items_en:["Beef shawarma (large)","Chicken shawarma","Fries","Soft drink"],
+    price:59, orig:84, badge:"الأوفر 🔥", badge_fr:"Best Value 🔥", badge_en:"Best Value 🔥"
+  },
+  {
+    em:"👨‍👩‍👧‍👦🌯",save:"وفر 40 درهم",save_fr:"Éco. 40 MAD",save_en:"Save 40 MAD",
+    n_ar:"كومبو العائلة",n_fr:"Combo Famille",n_en:"Family Combo",
+    items_ar:["4 شاورما مشكلة","2 بطاطس كبيرة","4 مشروبات"],
+    items_fr:["4 shawarma mixte","2 grandes frites","4 boissons"],
+    items_en:["4 mixed shawarma","2 large fries","4 drinks"],
+    price:120, orig:160, badge:"للعائلة", badge_fr:"Pour famille", badge_en:"For family"
+  }
+];
+
+const REVIEWS_DATA = [
+  {av:"أ",n:"أحمد ب.",date:"منذ أسبوع",stars:5,
+   ar:"والله شاورما القمر ما كاينش — اللحم طازج، الخبز هش، والصوص قاتلة! غيرت عادتي وبديت نطلب كل يوم.",
+   fr:"Shawarma Al Kamar est incroyable — viande fraîche, pain moelleux, sauce au top! Je commande maintenant chaque jour.",
+   en:"Shawarma Al Kamar is unreal — fresh meat, soft bread, killer sauce! Changed my habit and now I order every day."},
+  {av:"ف",n:"فاطمة ر.",date:"منذ أسبوعين",stars:5,
+   ar:"زادوا الحصة والله — الآن تأكل وتشبع. الكومبو الملكي يستاهل كل درهم. تسلم الأيادي!",
+   fr:"Ils ont augmenté les portions — maintenant on mange et on est rassasié. Le combo royal vaut chaque dirham.",
+   en:"They increased the portions — now you eat and you're full. The royal combo is worth every dirham. Highly recommend!"},
+  {av:"م",n:"محمد خ.",date:"منذ شهر",stars:4,
+   ar:"شاورما كبيرة وبسعر مناسب. التوصيل سريع، ما خيبتناش. جرب الكومبو الأساسي، ما تندمش!",
+   fr:"Grand shawarma à prix raisonnable. Livraison rapide, pas déçu. Essayez le combo essentiel, vous ne regrettez pas!",
+   en:"Large shawarma at a fair price. Fast delivery, not disappointed. Try the essential combo, you won't regret it!"},
+  {av:"ك",n:"كريم م.",date:"منذ 3 أيام",stars:5,
+   ar:"أفضل شاورما في الدار البيضاء بدون منافس. الشاورما المشكلة 🤌🔥",
+   fr:"Meilleur shawarma de Casablanca sans concurrence. Le shawarma mixte 🤌🔥",
+   en:"Best shawarma in Casablanca no competition. The mixed shawarma 🤌🔥"},
+  {av:"س",n:"سارة ع.",date:"منذ أسبوعين",stars:4,
+   ar:"السعر معقول جداً والطعم ممتاز. التوصيل جاء في أقل من 30 دقيقة كما وعدوا.",
+   fr:"Prix très raisonnable et goût excellent. La livraison est arrivée en moins de 30 minutes comme promis.",
+   en:"Very reasonable price and excellent taste. Delivery arrived in less than 30 minutes as promised."},
+  {av:"ي",n:"يوسف ن.",date:"منذ أسبوع",stars:5,
+   ar:"بطاقة الولاء فكرة ذكية! شاورما 5 وواحدة مجانية — ما قدرتش أتخيل هذا في الدار البيضاء. برافو!",
+   fr:"La carte fidélité est une idée géniale! 5 shawarma et 1 gratuit — je n'aurais pas pu imaginer ça à Casablanca.",
+   en:"The loyalty card is a genius idea! 5 shawarma and 1 free — couldn't have imagined this in Casablanca. Bravo!"},
+];
+
+const GALLERY_DATA = [
+  {em:"🌯",bg:"linear-gradient(140deg,#1a0500,#c9290a)",lbl_ar:"شاورما دجاج كبير",lbl_fr:"Shawarma Poulet XL",lbl_en:"XL Chicken Shawarma"},
+  {em:"🔥",bg:"linear-gradient(140deg,#1a0800,#c95a00)",lbl_ar:"محمر على الجوج",lbl_fr:"Grillé à la broche",lbl_en:"Grilled on spit"},
+  {em:"🥩",bg:"linear-gradient(140deg,#1a0000,#8a0000)",lbl_ar:"لحم بقري طازج",lbl_fr:"Bœuf frais",lbl_en:"Fresh beef"},
+  {em:"🍟",bg:"linear-gradient(140deg,#1a0800,#c97000)",lbl_ar:"بطاطس مقرمشة",lbl_fr:"Frites croustillantes",lbl_en:"Crispy fries"},
+  {em:"🥙",bg:"linear-gradient(140deg,#001a05,#007a30)",lbl_ar:"شاورما مشكلة",lbl_fr:"Shawarma mixte",lbl_en:"Mixed shawarma"},
+  {em:"👨‍🍳",bg:"linear-gradient(140deg,#0a0a0a,#3a0a00)",lbl_ar:"من مطبخنا",lbl_fr:"Notre cuisine",lbl_en:"Our kitchen"},
+  {em:"🌙",bg:"linear-gradient(140deg,#050510,#1a1a60)",lbl_ar:"شاورما الليل",lbl_fr:"Shawarma de nuit",lbl_en:"Night shawarma"},
+];
+
+const MARQUEE_WORDS = ["شاورما القمر 🌙","•","لحم طازج يومياً 🔥","•","توصيل 30 دقيقة ⚡","•","حصص كبيرة 💪","•","الدار البيضاء 📍","•","اطلب الآن 🌯","•"];
+
+/* ─── LANG ───────────────────────────────────── */
+let lang = 'ar';
+
+function setLang(l) {
+  lang = l;
+  const isAr = l === 'ar';
+  document.documentElement.lang = l;
+  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (T[l] && T[l][k] !== undefined) el.textContent = T[l][k];
+  });
+
+  document.querySelectorAll('.ltb').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim().toLowerCase() === l);
+  });
+
+  // Special elements
+  const waFab = document.getElementById('wa-fab-label');
+  if (waFab) waFab.textContent = T[l]['wa-fab-label'] || '';
+  const orderFab = document.getElementById('order-fab-label');
+  if (orderFab) orderFab.textContent = T[l]['order-fab-label'] || '';
+  const promoEl = document.getElementById('promoText');
+  if (promoEl) promoEl.textContent = T[l]['promo.text'] || '';
+  const cdLbl = document.getElementById('cdLabel');
+  if (cdLbl) cdLbl.textContent = T[l]['cd.label'] || '';
+  if (document.getElementById('cdHU')) document.getElementById('cdHU').textContent = T[l]['cd.h']||'h';
+  if (document.getElementById('cdMU')) document.getElementById('cdMU').textContent = T[l]['cd.m']||'min';
+  if (document.getElementById('cdSU')) document.getElementById('cdSU').textContent = T[l]['cd.s']||'sec';
+
+  renderMenu(activeTab);
+  renderReviews();
+  renderCombos();
+  renderGallery();
+}
+
+/* ─── MENU RENDER ────────────────────────────── */
+let activeTab = 'all';
+
+const CAT_L = {
+  shawarma:{ar:"شاورما",fr:"Shawarma",en:"Shawarma"},
+  plates:{ar:"أطباق",fr:"Plats",en:"Plates"},
+  sides:{ar:"مقليات",fr:"Frites",en:"Sides"},
+  drinks:{ar:"مشروبات",fr:"Boissons",en:"Drinks"}
+};
+const TAG_L = {
+  hot:{ar:"الأكثر طلباً",fr:"Best-Seller",en:"Best Seller"},
+  new:{ar:"جديد",fr:"Nouveau",en:"New"},
+  big:{ar:"حصة XL",fr:"Portion XL",en:"XL Portion"}
+};
+
+function renderMenu(cat) {
+  activeTab = cat;
+  const items = cat === 'all' ? MENU_DATA : MENU_DATA.filter(m => m.cat === cat);
+  document.getElementById('menuGrid').innerHTML = items.map((m, i) => {
+    const name = m[`n_${lang}`]||m.n_ar;
+    const sub = m[`s_${lang}`]||m.s_ar;
+    const desc = m[`d_${lang}`]||m.d_ar;
+    const catL = CAT_L[m.cat][lang];
+    const tagText = m.tag ? (TAG_L[m.tag][lang]||'') : '';
+    return `<div class="mc visible" style="animation:fadeUp 0.35s ${i*0.05}s both">
+      <div class="mc-visual" style="background:${m.bg}">
+        <span style="font-size:4.5rem;position:relative;z-index:1">${m.em}</span>
+      </div>
+      <div class="mc-body">
+        <div class="mc-cat">${catL}</div>
+        <div class="mc-name">${name}</div>
+        <div class="mc-sub">${sub}</div>
+        <div class="mc-desc">${desc}</div>
+        <div class="mc-foot">
+          <span class="mc-price">${m.price}<small> MAD</small></span>
+          ${tagText?`<span class="mc-tag tag-${m.tag}">${tagText}</span>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderCombos() {
+  document.getElementById('comboGrid').innerHTML = COMBOS.map(c => {
+    const name = c[`n_${lang}`]||c.n_ar;
+    const items = c[`items_${lang}`]||c.items_ar;
+    const save = lang==='ar'?c.save:lang==='fr'?c.save_fr:c.save_en;
+    const badge = lang==='ar'?c.badge:lang==='fr'?c.badge_fr:c.badge_en;
+    return `<div class="combo-card">
+      <div class="combo-banner">
+        <span>${c.em}</span>
+        <span class="combo-save">${save}</span>
+      </div>
+      <div class="combo-badge">${badge}</div>
+      <div class="combo-body">
+        <div class="combo-name">${name}</div>
+        <ul class="combo-items">${items.map(i=>`<li>${i}</li>`).join('')}</ul>
+        <div class="combo-footer">
+          <div>
+            <span class="combo-price">${c.price} MAD</span>
+            <span class="combo-orig">${c.orig} MAD</span>
+          </div>
+          <a href="https://wa.me/212600000000?text=${encodeURIComponent('بغيت نطلب '+name)}" target="_blank" class="btn btn-fire" style="padding:10px 18px;font-size:0.75rem">🌯 ${lang==='ar'?'اطلب':lang==='fr'?'Commander':'Order'}</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderReviews() {
+  document.getElementById('reviewsGrid').innerHTML = REVIEWS_DATA.map(r => {
+    const txt = r[lang]||r.ar;
+    const stars = '★'.repeat(r.stars)+'☆'.repeat(5-r.stars);
+    return `<div class="rev-card">
+      <div class="rev-stars">${stars}</div>
+      <p class="rev-text">"${txt}"</p>
+      <div class="rev-author">
+        <div class="rev-av">${r.av}</div>
+        <div>
+          <div class="rev-name">${r.n}</div>
+          <div class="rev-date">${r.date}</div>
+        </div>
+      </div>
+      ${r.stars===5?'<div class="rev-badge">✓ '+(lang==='ar'?'تقييم موثق':lang==='fr'?'Avis vérifié':'Verified Review')+'</div>':''}
+    </div>`;
+  }).join('');
+}
+
+function renderGallery() {
+  document.getElementById('galleryGrid').innerHTML = GALLERY_DATA.map(g => {
+    const lbl = g[`lbl_${lang}`]||g.lbl_ar;
+    return `<div class="gi">
+      <div class="gi-inner" style="background:${g.bg}">${g.em}</div>
+      <div class="gi-overlay"><span class="gi-label">${lbl}</span></div>
+    </div>`;
+  }).join('');
+}
+
+function renderMarquee() {
+  const words = [...MARQUEE_WORDS,...MARQUEE_WORDS];
+  document.getElementById('marqueeTrack').innerHTML = words.map(w =>
+    w==='•'?`<span class="star">•</span>`:`<span>${w}</span>`
+  ).join('');
+}
+
+/* ─── TABS ───────────────────────────────────── */
+document.querySelectorAll('.mt').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.mt').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    renderMenu(this.dataset.cat);
+  });
+});
+
+/* ─── COUNTDOWN ──────────────────────────────── */
+function updateCountdown() {
+  const now = new Date();
+  const midnight = new Date(now); midnight.setHours(24,0,0,0);
+  const diff = Math.max(0, midnight - now);
+  const h = Math.floor(diff/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('cdH').textContent = String(h).padStart(2,'0');
+  document.getElementById('cdM').textContent = String(m).padStart(2,'0');
+  document.getElementById('cdS').textContent = String(s).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* ─── MOBILE MENU ────────────────────────────── */
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ─── SCROLL REVEAL ──────────────────────────── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('up'); });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-right').forEach(el => obs.observe(el));
+
+/* ─── ANIMATION ──────────────────────────────── */
+const s = document.createElement('style');
+s.textContent = '@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}';
+document.head.appendChild(s);
+
+/* ─── INIT ───────────────────────────────────── */
+renderMenu('all');
+renderCombos();
+renderReviews();
+renderGallery();
+renderMarquee();
+setLang('ar');
+</script>
+</body>
+</html>
